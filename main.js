@@ -1,6 +1,6 @@
 /* إعدادات المتجر */
 const CONFIG = {
-  TEST_MODE: true,                    // يبقى true حتى نتأكد أن كل شيء يعمل
+  TEST_MODE: false,                    // يبقى true حتى نتأكد أن كل شيء يعمل
   WA_NUMBER: '201015180202',          // رقم واتساب استلام الطلبات (للتأكيد)
   SHEET_URL: '',                      // رابط Google Apps Script لتسجيل الطلبات
   STORE: 'نجوم الصغار'
