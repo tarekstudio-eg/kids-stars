@@ -1,0 +1,79 @@
+/* إعدادات المتجر */
+const CONFIG = {
+  TEST_MODE: true,                    // يبقى true حتى نتأكد أن كل شيء يعمل
+  WA_NUMBER: '201015180202',          // رقم واتساب استلام الطلبات (للتأكيد)
+  SHEET_URL: '',                      // رابط Google Apps Script لتسجيل الطلبات
+  STORE: 'نجوم الصغار'
+};
+const PRODUCTS = {
+  letters: {name: 'كُرّاسة الحروف العربية', price: 60},
+  numbers: {name: 'كُرّاسة الأرقام والعدّ', price: 40},
+  stories: {name: 'قصص مصوّرة قصيرة للأطفال', price: 50},
+  bundle:  {name: 'باقة التوفير (الكراريس الثلاث)', price: 99}
+};
+const $ = s => document.querySelector(s);
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+if (CONFIG.TEST_MODE) {
+  const b = document.createElement('div');
+  b.className = 'testbar';
+  b.textContent = 'نسخة تجريبية: المتجر لم يُفتتح بعد، الطلبات الآن للتجربة فقط';
+  document.body.prepend(b);
+}
+
+const form = $('#orderForm');
+if (form) {
+  const calc = () => {
+    const checked = [...form.querySelectorAll('input[name=product]:checked')].map(i => i.value);
+    let items = checked.slice();
+    if (items.includes('bundle')) items = items.filter(i => i === 'bundle');
+    const total = items.reduce((s, k) => s + PRODUCTS[k].price, 0);
+    $('#total').textContent = ar(total) + ' جنيه';
+    return {items, total};
+  };
+  form.addEventListener('change', e => {
+    if (e.target.value === 'bundle' && e.target.checked)
+      form.querySelectorAll('input[name=product]:not([value=bundle])').forEach(i => i.checked = false);
+    else if (e.target.name === 'product' && e.target.checked)
+      form.querySelector('input[value=bundle]').checked = false;
+    calc();
+  });
+  const pre = new URLSearchParams(location.search).get('p');
+  if (pre && PRODUCTS[pre]) { form.querySelector(`input[value=${pre}]`).checked = true; }
+  calc();
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('#err'); err.textContent = '';
+    const name = form.name.value.trim();
+    let phone = form.phone.value.replace(/[\s\-]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    phone = phone.replace(/^\+?20/, '0');
+    const {items, total} = calc();
+    if (name.length < 2) return err.textContent = 'اكتب اسمك من فضلك';
+    if (!/^01[0125]\d{8}$/.test(phone)) return err.textContent = 'اكتب رقم واتساب مصري صحيح، مثال: 01012345678';
+    if (!items.length) return err.textContent = 'اختر منتجًا واحدًا على الأقل';
+    const pay = form.pay.value;
+    const list = items.map(k => PRODUCTS[k].name).join(' + ');
+    const order = {
+      time: new Date().toLocaleString('en-GB', {timeZone: 'Africa/Cairo'}),
+      id: 'NS' + Date.now().toString(36).toUpperCase(),
+      name, phone, products: list, total, pay, notes: form.notes.value.trim(),
+      test: CONFIG.TEST_MODE ? 'تجربة' : 'حقيقي'
+    };
+    const msg = `${CONFIG.TEST_MODE ? '[تجربة] ' : ''}طلب جديد من متجر ${CONFIG.STORE}\n`
+      + `رقم الطلب: ${order.id}\nالاسم: ${name}\nواتساب: ${phone}\nالمنتجات: ${list}\n`
+      + `الإجمالي: ${total} جنيه\nطريقة الدفع: ${pay}\n` + (order.notes ? `ملاحظات: ${order.notes}\n` : '');
+    if (CONFIG.SHEET_URL) {
+      try {
+        await fetch(CONFIG.SHEET_URL, {method: 'POST', mode: 'no-cors',
+          headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(order)});
+      } catch (x) { /* نكمل عبر واتساب حتى لو فشل التسجيل */ }
+    }
+    const url = `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+    form.style.display = 'none';
+    $('#done').style.display = 'block';
+    $('#orderId').textContent = order.id;
+    $('#waLink').href = url;
+    window.open(url, '_blank');
+  });
+}
