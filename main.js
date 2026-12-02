@@ -6,10 +6,10 @@ const CONFIG = {
   STORE: 'نجوم الصغار'
 };
 const PRODUCTS = {
-  letters: {name: 'كُرّاسة الحروف العربية', price: 60},
-  numbers: {name: 'كُرّاسة الأرقام والعدّ', price: 40},
-  stories: {name: 'قصص مصوّرة قصيرة للأطفال', price: 50},
-  bundle:  {name: 'باقة التوفير (الكراريس الثلاث)', price: 99}
+  letters: {name: 'كُرّاسة الحروف العربية', price: 25},
+  numbers: {name: 'كُرّاسة الأرقام والعدّ', price: 20},
+  stories: {name: 'قصص مصوّرة قصيرة للأطفال', price: 25},
+  bundle:  {name: 'باقة التوفير (الكراريس الثلاث)', price: 49}
 };
 const $ = s => document.querySelector(s);
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
