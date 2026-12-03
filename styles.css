@@ -40,7 +40,7 @@ header.nav{position:sticky;top:0;z-index:50;background:rgba(255,251,240,.92);bac
 section{padding:64px 0}
 h2.title{font-size:34px;font-weight:900;text-align:center;margin-bottom:8px}
 p.sub{text-align:center;color:var(--mute);font-weight:600;margin-bottom:36px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .card{background:var(--card);border-radius:var(--r);border:3px solid #FFE9A8;overflow:hidden;display:flex;flex-direction:column;transition:.2s}
 .card:hover{transform:translateY(-6px);border-color:var(--teal);box-shadow:0 16px 34px rgba(14,165,164,.16)}
 .card .cover{background:#FFF3C4;aspect-ratio:3/4;overflow:hidden;position:relative}

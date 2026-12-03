@@ -9,7 +9,8 @@ const PRODUCTS = {
   letters: {name: 'كُرّاسة الحروف العربية', price: 25},
   numbers: {name: 'كُرّاسة الأرقام والعدّ', price: 20},
   stories: {name: 'قصص مصوّرة قصيرة للأطفال', price: 25},
-  bundle:  {name: 'باقة التوفير (الكراريس الثلاث)', price: 49}
+  animals: {name: 'رام الله والحيوانات (قصة مصوّرة)', price: 25},
+  bundle:  {name: 'باقة التوفير (الكراريس الأربعة)', price: 59}
 };
 const $ = s => document.querySelector(s);
 const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
