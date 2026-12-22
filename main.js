@@ -10,6 +10,7 @@ const PRODUCTS = {
   numbers: {name: 'كُرّاسة الأرقام والعدّ', price: 20},
   stories: {name: 'قصص مصوّرة قصيرة للأطفال', price: 25},
   animals: {name: 'رام الله والحيوانات (قصة مصوّرة)', price: 25},
+  posters: {name: 'بوسترات الحائط (١٠ بوسترات)', price: 35},
   bundle:  {name: 'باقة التوفير (الكراريس الأربعة)', price: 59}
 };
 const $ = s => document.querySelector(s);
