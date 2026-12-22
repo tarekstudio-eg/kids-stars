@@ -22,14 +22,29 @@ if (CONFIG.TEST_MODE) {
   document.body.prepend(b);
 }
 
+/* صندوق عرض الصفحات (lightbox) */
+(function () {
+  const box = $('#lightbox'), big = $('#lbimg'), x = $('#lbx');
+  if (!box || !big) return;
+  document.querySelectorAll('.gal img').forEach(img => {
+    img.addEventListener('click', () => { big.src = img.src; big.alt = img.alt || ''; box.classList.add('on'); });
+  });
+  const close = () => box.classList.remove('on');
+  if (x) x.addEventListener('click', close);
+  box.addEventListener('click', e => { if (e.target === box) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+})();
+
+/* نموذج الطلب */
 const form = $('#orderForm');
 if (form) {
+  const F = form.elements;                 // form.name بيرجع اسم الفورم نفسه، فبنقرأ الحقول من elements
   const calc = () => {
     const checked = [...form.querySelectorAll('input[name=product]:checked')].map(i => i.value);
     let items = checked.slice();
     if (items.includes('bundle')) items = items.filter(i => i === 'bundle');
     const total = items.reduce((s, k) => s + PRODUCTS[k].price, 0);
-    $('#total').textContent = ar(total) + ' جنيه';
+    const out = $('#total'); if (out) out.textContent = total ? ar(total) + ' جنيه' : 'اختار منتج';
     return {items, total};
   };
   form.addEventListener('change', e => {
@@ -40,25 +55,28 @@ if (form) {
     calc();
   });
   const pre = new URLSearchParams(location.search).get('p');
-  if (pre && PRODUCTS[pre]) { form.querySelector(`input[value=${pre}]`).checked = true; }
+  if (pre && PRODUCTS[pre]) { const el = form.querySelector('input[value="' + pre + '"]'); if (el) el.checked = true; }
   calc();
 
+  let sending = false;
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (sending) return;
     const err = $('#err'); err.textContent = '';
-    const name = form.name.value.trim();
-    let phone = form.phone.value.replace(/[\s\-]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+    const name = (F.name.value || '').trim();
+    let phone = (F.phone.value || '').replace(/[\s\-]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
     phone = phone.replace(/^\+?20/, '0');
     const {items, total} = calc();
-    if (name.length < 2) return err.textContent = 'اكتب اسمك من فضلك';
-    if (!/^01[0125]\d{8}$/.test(phone)) return err.textContent = 'اكتب رقم واتساب مصري صحيح، مثال: 01012345678';
-    if (!items.length) return err.textContent = 'اختر منتجًا واحدًا على الأقل';
-    const pay = form.pay.value;
+    if (name.length < 2) { err.textContent = 'اكتب اسمك من فضلك'; return; }
+    if (!/^01[0125]\d{8}$/.test(phone)) { err.textContent = 'اكتب رقم واتساب مصري صحيح، مثال: 01012345678'; return; }
+    if (!items.length) { err.textContent = 'اختر منتجًا واحدًا على الأقل'; return; }
+    sending = true;
+    const pay = (form.querySelector('input[name=pay]:checked') || {}).value || 'فودافون كاش';
     const list = items.map(k => PRODUCTS[k].name).join(' + ');
     const order = {
       time: new Date().toLocaleString('en-GB', {timeZone: 'Africa/Cairo'}),
       id: 'NS' + Date.now().toString(36).toUpperCase(),
-      name, phone, products: list, total, pay, notes: form.notes.value.trim(),
+      name, phone, products: list, total, pay, notes: (F.notes.value || '').trim(),
       test: CONFIG.TEST_MODE ? 'تجربة' : 'حقيقي'
     };
     const msg = `${CONFIG.TEST_MODE ? '[تجربة] ' : ''}طلب جديد من متجر ${CONFIG.STORE}\n`
