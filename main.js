@@ -104,7 +104,7 @@ if (form) {
           'طريقة الدفع': pay,
           'ملاحظات': order.notes || '—',
           'وقت الطلب': order.time,
-          '_subject': `طلب جديد ${order.id} — ${name} — ${total} جنيه`
+          '_subject': `محاولة طلب ${order.id} — ${name} — ${total} جنيه`
         })
       }).catch(function () {});
     } catch (x) { /* أي خطأ هنا لا يوقف الطلب */ }
