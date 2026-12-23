@@ -2,7 +2,7 @@
 const CONFIG = {
   TEST_MODE: false,                    // يبقى true حتى نتأكد أن كل شيء يعمل
   WA_NUMBER: '201015180202',          // رقم واتساب استلام الطلبات (للتأكيد)
-  SHEET_URL: '',                      // رابط Google Apps Script لتسجيل الطلبات
+  FORM_URL: 'https://formspree.io/f/mbgypabd',  // تسجيل كل طلب وإرساله على إيميل المتجر
   STORE: 'نجوم الصغار'
 };
 const PRODUCTS = {
@@ -83,17 +83,30 @@ if (form) {
     const msg = `${CONFIG.TEST_MODE ? '[تجربة] ' : ''}طلب جديد من متجر ${CONFIG.STORE}\n`
       + `رقم الطلب: ${order.id}\nالاسم: ${name}\nواتساب: ${phone}\nالمنتجات: ${list}\n`
       + `الإجمالي: ${total} جنيه\nطريقة الدفع: ${pay}\n` + (order.notes ? `ملاحظات: ${order.notes}\n` : '');
-    if (CONFIG.SHEET_URL) {
-      try {
-        await fetch(CONFIG.SHEET_URL, {method: 'POST', mode: 'no-cors',
-          headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(order)});
-      } catch (x) { /* نكمل عبر واتساب حتى لو فشل التسجيل */ }
-    }
     const url = `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     form.style.display = 'none';
     $('#done').style.display = 'block';
     $('#orderId').textContent = order.id;
     $('#waLink').href = url;
+    // واتساب أولاً حتى لا يتأخر الطلب لو الخدمة بطيئة
     window.open(url, '_blank');
+    // تسجيل الطلب في الخلفية: لو فشل، واتساب يكون فتح عادي
+    try {
+      fetch(CONFIG.FORM_URL, {
+        method: 'POST', keepalive: true,
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify({
+          'رقم الطلب': order.id,
+          'الاسم': name,
+          'رقم واتساب': phone,
+          'المنتجات': list,
+          'الإجمالي': total + ' جنيه',
+          'طريقة الدفع': pay,
+          'ملاحظات': order.notes || '—',
+          'وقت الطلب': order.time,
+          '_subject': `طلب جديد ${order.id} — ${name} — ${total} جنيه`
+        })
+      }).catch(function () {});
+    } catch (x) { /* أي خطأ هنا لا يوقف الطلب */ }
   });
 }
