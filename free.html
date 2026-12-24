@@ -25,6 +25,20 @@
 <section style="padding:34px 0;border-bottom:2px dashed #FFE9A8"><h2 class="title" style="text-align:right;font-size:26px">بوسترات الحائط</h2><p style="font-weight:600;color:#4a4e69;margin-bottom:18px">بوستر «حروف الهجاء» كامل مجانًا: صفحة A4 جاهزة للطباعة، تعلّقها على الحيطة أو تطبعها A3 لو طابعتك بتقبل.</p>
 <div class="gal gal3" style="gap:10px"><img src="po-1.jpg" alt="بوستر حروف الهجاء المجاني" loading="lazy" width="900" height="1273"><img src="po-4.jpg" alt="بوستر الأشكال" loading="lazy" width="900" height="1273"><img src="po-9.jpg" alt="بوستر كلمات مؤدبة" loading="lazy" width="900" height="1273"></div>
 <div class="row" style="max-width:520px;margin-top:16px"><a class="btn teal" href="s-sample-posters.pdf" download>حمّل البوستر المجاني (PDF)</a><a class="btn ghost" href="p5.html">البوسترات العشرة 49 جنيه</a></div></section>
+<section id="lead" style="padding:30px 0 6px"><div style="background:#FFF7E0;border:2px solid #FFE9A8;border-radius:18px;padding:24px 22px">
+<h2 style="font-size:26px;font-weight:900;margin:0">عايز باقي الكراريس؟</h2>
+<p style="font-weight:700;color:#4a4e69;margin:8px 0 0">سيب رقم واتساب وهنكلمك — و<b>خصم ١٠٪ على أول طلب</b>.</p>
+<form id="lead-form" style="margin-top:16px;max-width:560px">
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+<label style="flex:1 1 240px;font-weight:800;font-size:15px">رقم واتساب
+<input id="lead-phone" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:13px;border:2px solid #e6e2d3;border-radius:12px;font-family:inherit;font-size:17px">
+</label>
+<button class="btn" type="submit" style="white-space:nowrap;min-width:150px">سيب رقمك</button>
+</div>
+</form>
+<p class="small" id="lead-msg" style="margin:12px 0 0;font-weight:800;display:none"></p>
+<p class="small" style="margin:12px 0 0">اختياري خالص — التحميل فوق شغال من غير ما تسيب رقم. بنكلمك على واتساب بس، ومش بنبعت رسايل تسويق من غير موافقتك. <a href="policies.html#privacy">سياسة الخصوصية</a>.</p>
+</div></section>
 <div class="cta-strip"><div><h3>عجبتك الصفحات؟</h3><p>الكراسات الكاملة من 20 جنيه، والباقة الأربعة بـ59 جنيه بدل 95.</p></div><a class="btn" href="index.html#products">شوف المنتجات</a></div>
 <p class="small" style="margin:24px 0 40px">الملفات للاستخدام الشخصي والتعليمي داخل أسرتك، وممنوع إعادة بيعها أو نشرها.</p></div>
 <footer><div class="wrap"><div class="cols"><div><a class="brand" href="index.html"><img src="favicon.svg" alt="نجوم الصغار" width="38" height="38">نجوم الصغار</a><p style="margin-top:8px;max-width:340px">كراريس وقصص تعليمية جاهزة للطباعة لأطفالك.</p></div>
@@ -32,4 +46,24 @@
 <p class="small" style="margin-top:22px;color:#9a9cb5">© نجوم الصغار.</p></div></footer>
 <div class="qbar"><div class="pr">الكراسات<b>من 20 جنيه</b></div><a class="btn" href="index.html#products">شوف المنتجات</a><a class="btn teal" href="https://wa.me/201015180202?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20%D9%85%D8%AA%D8%AC%D8%B1%20%D9%86%D8%AC%D9%88%D9%85%20%D8%A7%D9%84%D8%B5%D8%BA%D8%A7%D8%B1%20%F0%9F%99%82" target="_blank" rel="noopener">واتساب</a></div>
 <div class="lightbox" id="lightbox"><button class="x" id="lbx" aria-label="إغلاق">×</button><img id="lbimg" alt="صفحة مجانية"></div>
+<script>
+(function(){
+  var f=document.getElementById('lead-form'); if(!f) return;
+  var msg=document.getElementById('lead-msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var el=document.getElementById('lead-phone');
+    var phone=(el.value||'').replace(/[^0-9]/g,'');
+    if(phone.length<10){ msg.style.display='block'; msg.textContent='اكتب رقم واتساب صح (١١ رقم)'; el.focus(); return; }
+    var data=new FormData();
+    data.append('النوع','lead');
+    data.append('رقم واتساب',phone);
+    data.append('المصدر','الصفحة المجانية');
+    data.append('_subject','مهتم — نجوم الصغار — '+phone);
+    try{ fetch('https://formspree.io/f/mbgypabd',{method:'POST',body:data,headers:{'Accept':'application/json'},keepalive:true}).catch(function(){}); }catch(err){}
+    msg.style.display='block'; msg.textContent='وصلنا رقمك ✓ هنكلمك على واتساب قريب.';
+    f.reset();
+  });
+})();
+</script>
 <script src="main.js"></script></body></html>
