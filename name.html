@@ -35,6 +35,10 @@
 .cover .ag{font-size:15pt;font-weight:800;color:#2b2d42}
 .cover .brand2{font-size:13pt;font-weight:900;color:#0EA5A4}
 .cover .free{font-size:11pt;font-weight:800;color:#6b6f85}
+.offer{background:#FFF8E1;border:2px solid #FFC93C;border-radius:12px;padding:9px 12px;margin-top:8px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
+.offer .ot{font-size:11pt;font-weight:900;color:#0B7F7E;line-height:1.5}
+.offer .os{font-size:10.5pt;font-weight:800;color:#2b2d42;line-height:1.5}
+.offer .obtn{background:#FF6B6B;color:#fff;font-weight:900;font-size:11pt;padding:8px 22px;border-radius:99px;text-decoration:none;box-shadow:0 3px 0 #d94f4f;display:inline-block}
 .cover .line2{font-size:11.5pt;font-weight:800;color:#4a4e69;line-height:1.7;max-width:125mm}
 .nact{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
 .about{margin:34px 0;background:#fff;border:2px solid #FFE9A8;border-radius:20px;padding:22px}
@@ -101,6 +105,7 @@
   var WA='https://wa.me/201015180202?text=';
   var f=document.getElementById('nf'), kid=document.getElementById('kid'), age=document.getElementById('age');
   var prev=document.getElementById('preview'), err=document.getElementById('nerr'), act=document.getElementById('nact');
+  function hit(k){ try{ fetch('https://abacus.jasoncameron.dev/hit/kids-stars-eg/'+k,{keepalive:true}).catch(function(){}); }catch(_){} }
   function esc(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
   function zoom(){ var z=Math.min(1,(document.querySelector('.nwrap').clientWidth-44)/794); document.documentElement.style.setProperty('--z',z.toFixed(3)); }
   window.addEventListener('resize',zoom); zoom();
@@ -136,11 +141,20 @@
       +'<div class="free">عيّنة مجانية — ٥ صفحات باسم طفلك</div>'
       +'</div></div>';
     for(var k=0;k<L.length;k++){
-      html+='<div class="sheet"><div class="shead"><span>كُرّاسة <span class="kid">'+name+'</span></span></div>'
+      var last=(k===L.length-1);
+      html+='<div class="sheet'+(last?' lastsheet':'')+'"><div class="shead"><span>كُرّاسة <span class="kid">'+name+'</span></span></div>'
         +'<div class="body"><div class="pgimg" style="'+bgFor(L[k])+'"></div></div>'
+        +(last?'<div class="offer"><div class="ot">دي ٥ صفحات من كراسة فيها ٢٨ حرف</div><div class="os">عايز الـ٢٨ كلهم؟ الكراسة الكاملة ٢٥ جنيه</div><a class="obtn" id="offerbtn" href="index.html#order">هات الكراسة كاملة</a></div>':'')
         +'<div class="sfoot">نجوم الصغار · عيّنة مجانية باسم '+name+' · اطبعها على A4</div></div>';
     }
     prev.innerHTML=html; prev.style.display='block'; act.style.display='flex';
+    var ob=document.getElementById('offerbtn');
+    if(ob){ ob.addEventListener('click',function(){ hit('offer-clicked'); }); }
+    var ls=prev.querySelector('.lastsheet');
+    if(ls && 'IntersectionObserver' in window){
+      var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hit('sample-finished');io2.disconnect();}});},{threshold:0.45});
+      io2.observe(ls);
+    }
     var txt='السلام عليكم، عايز الكراسة الكاملة باسم '+n+' ('+ag+' سنين)';
     document.getElementById('wabtn').href=WA+encodeURIComponent(txt);
     zoom();
