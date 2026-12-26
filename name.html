@@ -1,9 +1,9 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>كراسة باسم طفلك — عيّنة مجانية للطباعة | نجوم الصغار</title>
-<meta name="description" content="اكتب اسم طفلك وشوف ٣ صفحات مجانية باسمه جاهزة للطباعة على A4 — من كراريس نجوم الصغار التعليمية.">
+<meta name="description" content="اكتب اسم طفلك وشوف ٥ صفحات مجانية باسمه جاهزة للطباعة على A4 — من كراريس نجوم الصغار التعليمية.">
 <link rel="canonical" href="https://tarekstudio-eg.github.io/kids-stars/name.html">
 <meta property="og:title" content="كراسة باسم طفلك — عيّنة مجانية">
-<meta property="og:description" content="اكتب اسم طفلك وشوف ٣ صفحات مجانية باسمه جاهزة للطباعة.">
+<meta property="og:description" content="اكتب اسم طفلك وشوف ٥ صفحات مجانية باسمه جاهزة للطباعة.">
 <meta property="og:image" content="https://tarekstudio-eg.github.io/kids-stars/og.jpg">
 <meta property="og:url" content="https://tarekstudio-eg.github.io/kids-stars/name.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
@@ -57,7 +57,7 @@
 <div class="nwrap">
 <div class="nhero">
 <h1>اكتب اسم طفلك… وشوف <b>كراسة باسمه</b></h1>
-<p>٣ صفحات جاهزة للطباعة على A4 — بالاسم — في ثانية، ومجانية خالص.</p>
+<p>٥ صفحات جاهزة للطباعة على A4 — بالاسم — في ثانية، ومجانية خالص.</p>
 </div>
 
 <form class="nform" id="nf" autocomplete="off">
@@ -96,7 +96,8 @@
 
 <script>
 (function(){
-  var ORDER=['أ','ب'];
+  var ORDER=['أ','ب','ج','د'];
+  var IMG={'أ':0,'ب':1,'ج':4,'د':7};
   var WA='https://wa.me/201015180202?text=';
   var f=document.getElementById('nf'), kid=document.getElementById('kid'), age=document.getElementById('age');
   var prev=document.getElementById('preview'), err=document.getElementById('nerr'), act=document.getElementById('nact');
@@ -114,13 +115,13 @@
     for(i=0;i<name.length;i++){
       var c=norm(name.charAt(i));
       if(ORDER.indexOf(c)>=0 && out.indexOf(c)<0) out.push(c);
-      if(out.length===2) break;
+      if(out.length===4) break;
     }
-    for(i=0;i<ORDER.length && out.length<2;i++){ if(out.indexOf(ORDER[i])<0) out.push(ORDER[i]); }
+    for(i=0;i<ORDER.length && out.length<4;i++){ if(out.indexOf(ORDER[i])<0) out.push(ORDER[i]); }
     return out;
   }
   function bgFor(ch){
-    var i=ORDER.indexOf(ch); if(i<0) i=0;
+    var i=IMG[ch]; if(i===undefined) i=0;
     var sprite=Math.floor(i/7)+1, pos=(i%7)*100/6;
     return 'background-image:url(lp'+sprite+'.jpg);background-position:50% '+pos.toFixed(2)+'%';
   }
@@ -132,10 +133,10 @@
       +'<div class="ag">'+agex+' سنين</div>'
       +'<div class="line2">كل حرف في صفحته — يتلوّن ويتكتب ويتعلم</div>'
       +'<div class="brand2">نجوم الصغار</div>'
-      +'<div class="free">عيّنة مجانية — ٣ صفحات باسم طفلك</div>'
+      +'<div class="free">عيّنة مجانية — ٥ صفحات باسم طفلك</div>'
       +'</div></div>';
     for(var k=0;k<L.length;k++){
-      html+='<div class="sheet"><div class="shead"><span>كُرّاسة <span class="kid">'+name+'</span></span><span>صفحة '+['١','٢'][k]+' من ٣</span></div>'
+      html+='<div class="sheet"><div class="shead"><span>كُرّاسة <span class="kid">'+name+'</span></span><span>صفحة '+['١','٢','٣','٤'][k]+' من ٤</span></div>'
         +'<div class="body"><div class="pgimg" style="'+bgFor(L[k])+'"></div></div>'
         +'<div class="sfoot">نجوم الصغار · عيّنة مجانية باسم '+name+' · اطبعها على A4</div></div>';
     }
