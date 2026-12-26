@@ -63,6 +63,7 @@
 <label class="f" for="fname">الاسم</label><input id="fname" type="text" name="name" autocomplete="name" placeholder="اسمك الكريم">
 <label class="f" for="fphone">رقم واتساب</label><input id="fphone" type="tel" name="phone" inputmode="tel" placeholder="01012345678" dir="ltr" style="text-align:right">
 <label class="f">ماذا تريد؟</label><div class="opts">
+<label class="opt" style="border-color:var(--sun)"><input type="checkbox" name="product" value="named">كُرّاسة كاملة <b>باسم طفلي</b><span class="p">99 جنيه</span></label>
 <label class="opt"><input type="checkbox" name="product" value="letters">كُرّاسة الحروف العربية<span class="p">25 جنيه</span></label>
 <label class="opt"><input type="checkbox" name="product" value="numbers">كُرّاسة الأرقام والعدّ<span class="p">20 جنيه</span></label>
 <label class="opt"><input type="checkbox" name="product" value="stories">قصص مصوّرة قصيرة<span class="p">25 جنيه</span></label>
@@ -70,10 +71,12 @@
 <label class="opt"><input type="checkbox" name="product" value="posters">بوسترات الحائط (١٠ بوسترات)<span class="p">49 جنيه</span></label>
 <label class="opt" style="border-color:var(--sun)"><input type="checkbox" name="product" value="bundle">باقة التوفير: الأربعة معًا<span class="p">59 جنيه</span></label></div>
 <label class="f">طريقة الدفع</label><div class="pay"><label class="opt"><input type="radio" name="pay" value="فودافون كاش" checked>فودافون كاش</label><label class="opt"><input type="radio" name="pay" value="إنستا باي">إنستا باي</label></div>
+<label class="f" for="fchild">اسم الطفل (لو طلبت الكراسة اللي باسمه)</label><input id="fchild" type="text" name="child" placeholder="مثال: مريم">
 <label class="f" for="fnotes">ملاحظات (اختياري)</label><textarea id="fnotes" name="notes" rows="2" placeholder="عمر الطفل أو أي ملاحظة"></textarea>
 <div class="total"><span>الإجمالي</span><span id="total">٠ جنيه</span></div><div class="err" id="err"></div>
 <button class="btn" style="width:100%" type="submit">أرسل الطلب عبر واتساب</button>
 <p class="small" style="margin-top:12px;text-align:center">لن يُخصم منك شيء الآن. بعد إرسال الطلب حوّل المبلغ على فودافون كاش للرقم 01015180202.</p>
+<p class="small" style="margin-top:8px;text-align:center;font-weight:800">الطلب بيتراجع ويتبعت من ٦ لـ١١ بالليل. لو حوّلت قبل ٦، هتلاقي الكراسة على واتساب بعد ٦. رقم الطلب بيوصلك فورًا عشان تطمن.</p>
 <p class="small" style="margin-top:8px;text-align:center">لما تبعت الطلب، اسمك ورقمك بيوصلوا لنا على الإيميل والواتساب عشان نكلمك ونأكد الأوردر. <a href="policies.html#privacy">سياسة الخصوصية</a>.</p></form>
 <div class="done" id="done"><img src="e-1f31f.svg" alt="" width="90" height="90"><h3 style="font-size:26px;font-weight:900;margin:10px 0">وصلنا طلبك</h3><p>رقم الطلب: <b id="orderId"></b></p><p style="margin:10px 0 18px">إن لم يفتح واتساب تلقائيًا اضغط الزر بالأسفل وأرسل الرسالة. بعدها حوّل المبلغ على فودافون كاش للرقم <b dir="ltr">01015180202</b> وأبعتلنا صورة الإيصال على واتساب.</p><a class="btn teal" id="waLink" target="_blank" rel="noopener">افتح واتساب</a></div></div></div></section><footer><div class="wrap"><div class="cols"><div><a class="brand" href="index.html"><img src="favicon.svg" alt="نجوم الصغار" width="38" height="38">نجوم الصغار</a><p style="margin-top:8px;max-width:340px">كراريس وقصص تعليمية جاهزة للطباعة لأطفالك. تعلّم بهدوء وبشكل ممتع.</p></div>
 <div><b style="color:#fff">روابط</b><br><a href="free.html">صفحات مجانية للطباعة</a><br><a href="policies.html">سياسة الدفع والاستبدال والخصوصية</a><br><a href="index.html#faq">أسئلة شائعة</a><br><a href="index.html#order">اطلب الآن</a></div></div>

@@ -6,6 +6,7 @@ const CONFIG = {
   STORE: 'نجوم الصغار'
 };
 const PRODUCTS = {
+  named:   {name: 'كُرّاسة كاملة باسم طفلي', price: 99},
   letters: {name: 'كُرّاسة الحروف العربية', price: 25},
   numbers: {name: 'كُرّاسة الأرقام والعدّ', price: 20},
   stories: {name: 'قصص مصوّرة قصيرة للأطفال', price: 25},
@@ -50,7 +51,7 @@ if (form) {
   };
   form.addEventListener('change', e => {
     if (e.target.value === 'bundle' && e.target.checked)
-      form.querySelectorAll('input[name=product]:not([value=bundle])').forEach(i => i.checked = false);
+      form.querySelectorAll('input[name=product]:not([value=bundle]):not([value=named])').forEach(i => i.checked = false);
     else if (e.target.name === 'product' && e.target.checked)
       form.querySelector('input[value=bundle]').checked = false;
     calc();
@@ -65,24 +66,28 @@ if (form) {
     if (sending) return;
     const err = $('#err'); err.textContent = '';
     const name = (F.name.value || '').trim();
+    const child = (F.child ? (F.child.value || '') : '').trim();
     let phone = (F.phone.value || '').replace(/[\s\-]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
     phone = phone.replace(/^\+?20/, '0');
     const {items, total} = calc();
     if (name.length < 2) { err.textContent = 'اكتب اسمك من فضلك'; return; }
     if (!/^01[0125]\d{8}$/.test(phone)) { err.textContent = 'اكتب رقم واتساب مصري صحيح، مثال: 01012345678'; return; }
     if (!items.length) { err.textContent = 'اختر منتجًا واحدًا على الأقل'; return; }
+    if (items.includes('named') && child.length < 2) { err.textContent = 'اكتب اسم الطفل اللي الكراسة تكون باسمه'; return; }
     sending = true;
     const pay = (form.querySelector('input[name=pay]:checked') || {}).value || 'فودافون كاش';
     const list = items.map(k => PRODUCTS[k].name).join(' + ');
     const order = {
       time: new Date().toLocaleString('en-GB', {timeZone: 'Africa/Cairo'}),
       id: 'NS' + Date.now().toString(36).toUpperCase(),
-      name, phone, products: list, total, pay, notes: (F.notes.value || '').trim(),
+      name, phone, products: list, total, pay, child, notes: (F.notes.value || '').trim(),
       test: CONFIG.TEST_MODE ? 'تجربة' : 'حقيقي'
     };
     const msg = `${CONFIG.TEST_MODE ? '[تجربة] ' : ''}طلب جديد من متجر ${CONFIG.STORE}\n`
       + `رقم الطلب: ${order.id}\nالاسم: ${name}\nواتساب: ${phone}\nالمنتجات: ${list}\n`
-      + `الإجمالي: ${total} جنيه\nطريقة الدفع: ${pay}\n` + (order.notes ? `ملاحظات: ${order.notes}\n` : '');
+      + `الإجمالي: ${total} جنيه\nطريقة الدفع: ${pay}\n`
+      + (child ? `اسم الطفل: ${child}\n` : '')
+      + (order.notes ? `ملاحظات: ${order.notes}\n` : '');
     const url = `https://wa.me/${CONFIG.WA_NUMBER}?text=${encodeURIComponent(msg)}`;
     form.style.display = 'none';
     $('#done').style.display = 'block';
@@ -102,6 +107,7 @@ if (form) {
           'المنتجات': list,
           'الإجمالي': total + ' جنيه',
           'طريقة الدفع': pay,
+          'اسم الطفل': child || '—',
           'ملاحظات': order.notes || '—',
           'وقت الطلب': order.time,
           '_subject': `محاولة طلب ${order.id} — ${name} — ${total} جنيه`
