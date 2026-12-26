@@ -38,6 +38,7 @@
 .offer{background:#FFF8E1;border:2px solid #FFC93C;border-radius:12px;padding:9px 12px;margin-top:8px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
 .offer .ot{font-size:11pt;font-weight:900;color:#0B7F7E;line-height:1.5}
 .offer .os{font-size:10.5pt;font-weight:800;color:#2b2d42;line-height:1.5}
+.offer .op{font-size:15pt;font-weight:900;color:#FF6B6B;line-height:1.4}
 .offer .obtn{background:#FF6B6B;color:#fff;font-weight:900;font-size:11pt;padding:8px 22px;border-radius:99px;text-decoration:none;box-shadow:0 3px 0 #d94f4f;display:inline-block}
 .cover .line2{font-size:11.5pt;font-weight:800;color:#4a4e69;line-height:1.7;max-width:125mm}
 .nact{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
@@ -144,7 +145,7 @@
       var last=(k===L.length-1);
       html+='<div class="sheet'+(last?' lastsheet':'')+'"><div class="shead"><span>كُرّاسة <span class="kid">'+name+'</span></span></div>'
         +'<div class="body"><div class="pgimg" style="'+bgFor(L[k])+'"></div></div>'
-        +(last?'<div class="offer"><div class="ot">دي ٥ صفحات من كراسة فيها ٢٨ حرف</div><div class="os">عايز الـ٢٨ كلهم باسم طفلك؟ الكراسة الكاملة ٩٩ جنيه</div><a class="obtn" id="offerbtn" href="index.html#order">هات الكراسة كاملة</a></div>':'')
+        +(last?'<div class="offer"><div class="ot">دي ٥ صفحات من كراسة فيها ٢٨ حرف</div><div class="os">٣٢ صفحة باسم طفلك — كل الحروف، مع شهادة إنجاز</div><div class="op">٩٩ جنيه</div><a class="obtn" id="offerbtn" href="index.html#order">هات الـ٢٨ حرف كلهم</a></div>':'')
         +'<div class="sfoot">نجوم الصغار · عيّنة مجانية باسم '+name+' · اطبعها على A4</div></div>';
     }
     prev.innerHTML=html; prev.style.display='block'; act.style.display='flex';
