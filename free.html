@@ -66,4 +66,16 @@
   });
 })();
 </script>
+<script>
+(function(){
+  function hit(k){ try{ fetch('https://abacus.jasoncameron.dev/hit/kids-stars-eg/'+k,{keepalive:true}).catch(function(){}); }catch(_){} }
+  hit('free-page');
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a'):null; if(!a) return;
+    var h=a.getAttribute('href')||'';
+    if(/\.pdf(\?|$)/i.test(h)) hit('free-dl');
+    if(h.indexOf('wa.me')>-1) hit('wa-click');
+  },true);
+})();
+</script>
 <script src="main.js"></script></body></html>
