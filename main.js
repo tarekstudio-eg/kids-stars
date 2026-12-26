@@ -116,3 +116,30 @@ if (form) {
     } catch (x) { /* أي خطأ هنا لا يوقف الطلب */ }
   });
 }
+
+/* شريط ختامي: طلب واحد في آخر كل صفحة */
+(function(){
+  try{
+    if(/name\.html$/.test(location.pathname)) return;
+    if(document.querySelector('.endcta')) return;
+    var st=document.createElement('style');
+    st.textContent='.endcta{background:#fff7ee;border-top:1px solid #ffe0c2;padding:34px 0 28px;margin-top:26px}'
+      +'.endcta .in{max-width:720px;margin:0 auto;padding:0 18px;text-align:center}'
+      +'.endcta h2{font-size:23px;font-weight:900;margin:0 0 8px;color:#2b2d42}'
+      +'.endcta p{color:#5b5f77;font-weight:700;margin:0 0 16px;font-size:15px}'
+      +'.endcta form{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}'
+      +'.endcta input{flex:1 1 190px;max-width:260px;padding:13px 16px;border:2px solid #ffd0a8;border-radius:14px;font:inherit;font-weight:700;background:#fff}'
+      +'.endcta button{flex:1 1 200px;max-width:300px;border:0;border-radius:14px;padding:14px 18px;background:#ff6b6b;color:#fff;font:inherit;font-weight:900;cursor:pointer;font-size:15px}'
+      +'.endcta .wa{display:inline-block;margin-top:4px;color:#0f766e;font-weight:800;text-decoration:none}';
+    document.head.appendChild(st);
+    var d=document.createElement('section');
+    d.className='endcta';
+    d.innerHTML='<div class="in"><h2>اكتب اسم طفلك وشوف ٥ صفحات مجانًا</h2>'
+      +'<p>٥ صفحات جاهزة للطباعة على A4 باسم طفلك — من غير تسجيل ولا دفع.</p>'
+      +'<form action="name.html" method="get"><input name="n" placeholder="اسم طفلك" aria-label="اسم طفلك" required minlength="2">'
+      +'<button type="submit">شوف الـ٥ صفحات</button></form>'
+      +'<a class="wa" href="https://wa.me/201015180202?text='+encodeURIComponent('السلام عليكم، عايز أعرف أكتر عن كراريس نجوم الصغار')+'" target="_blank" rel="noopener">أو اسأل على واتساب</a></div>';
+    var anchor=document.querySelector('footer')||document.querySelector('.qbar');
+    if(anchor&&anchor.parentNode){ anchor.parentNode.insertBefore(d,anchor); } else { document.body.appendChild(d); }
+  }catch(_){}
+})();
