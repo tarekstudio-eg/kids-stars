@@ -18,11 +18,12 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Store","name":"نجوم الصغار","url":"https://tarekstudio-eg.github.io/kids-stars/","image":"https://tarekstudio-eg.github.io/kids-stars/og.jpg","description":"متجر ملفات تعليمية للأطفال PDF جاهزة للطباعة: كراسة الحروف العربية، كراسة الأرقام والعد، وقصص مصورة بالتشكيل.","areaServed":"EG","currenciesAccepted":"EGP","paymentAccepted":"Vodafone Cash, InstaPay","priceRange":"20-59 EGP"}</script>
 <style>body{padding-bottom:calc(73px + 24px)}html{scroll-padding-bottom:100px}.opt .p{white-space:nowrap}</style>
+<style>.nh{margin:16px 0 4px}.nhrow{display:flex;gap:8px;flex-wrap:wrap}.nh input{flex:1 1 170px;padding:13px 16px;border:2px solid #ffd0a8;border-radius:14px;font:inherit;font-weight:700;background:#fff}.nh button{flex:1 1 240px;font-size:15px}.nhnote{display:block;margin-top:8px;font-size:13px;color:#6b6f85;font-weight:700}</style>
 </head><body><header class="nav"><div class="wrap"><a class="brand" href="index.html"><img src="favicon.svg" alt="نجوم الصغار" width="38" height="38">نجوم الصغار</a>
 <nav><a class="h" href="index.html#products">المنتجات</a><a class="h" href="free.html">صفحات مجانية</a><a class="h" href="index.html#how">كيف أطلب؟</a><a class="h" href="index.html#faq">أسئلة شائعة</a><a class="btn sm" href="index.html#order">اطلب الآن</a></nav></div></header><section class="hero"><div class="wrap"><div>
 <span class="pricebadge">من <b>20 جنيه</b> · 12 صفحة مجانية تجربها الأول</span>
 <h1>علّم طفلك <em>الحروف والأرقام</em> في البيت</h1>
-<p class="lead">كراريس وقصص مصوّرة بالتشكيل، جاهزة للطباعة على A4. تفتحها على الموبايل أو تطبعها، وتشتغل مع طفلك صفحة كل يوم.</p>
+<p class="lead">كراريس وقصص مصوّرة بالتشكيل، جاهزة للطباعة على A4. تفتحها على الموبايل أو تطبعها، وتشتغل مع طفلك صفحة كل يوم.</p><form class="nh" action="name.html" method="get"><div class="nhrow"><input id="hn" name="n" placeholder="اسم طفلك" aria-label="اسم طفلك" required minlength="2"><button class="btn" type="submit">اكتب اسم طفلك وشوف ٥ صفحات مجانًا</button></div><span class="nhnote">٥ صفحات جاهزة للطباعة على A4 — من غير تسجيل ولا دفع.</span></form>
 <div class="cta"><a class="btn" href="#products">شوف المنتجات</a><a class="btn ghost" href="#samples">حمّل 12 صفحة مجانًا</a></div>
 <div class="chips"><span class="chip"><img src="e-2705.svg" alt="" width="20" height="20">ملفات PDF عالية الجودة</span><span class="chip"><img src="e-1f5a8.svg" alt="" width="20" height="20">اطبعها كم مرة تريد</span><span class="chip"><img src="e-1f4f1.svg" alt="" width="20" height="20">الطلب والاستلام على واتساب</span></div>
 <span class="under">الدفع فودافون كاش أو إنستا باي · مفيش دفع أونلاين على الموقع</span>
@@ -88,6 +89,7 @@
 (function(){
   function hit(k){ try{ fetch('https://abacus.jasoncameron.dev/hit/kids-stars-eg/'+k,{keepalive:true}).catch(function(){}); }catch(_){} }
   hit('home');
+  try{var o=document.getElementById('order');if(o&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hit('reached-price');io.disconnect();}});},{threshold:0.35});io.observe(o);}}catch(_){}
   document.addEventListener('click',function(e){
     var a=e.target.closest?e.target.closest('a'):null; if(!a) return;
     var h=a.getAttribute('href')||'';
