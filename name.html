@@ -103,6 +103,7 @@
 
 <footer style="background:#2b2d42;color:#fff;padding:22px 0;margin-top:30px"><div class="wrap"><p style="font-weight:700">نجوم الصغار — كراريس وقصص تعليمية جاهزة للطباعة. <a href="index.html" style="color:#FFC93C">المتجر</a> · <a href="free.html" style="color:#FFC93C">صفحات مجانية</a> · <a href="policies.html" style="color:#FFC93C">السياسات</a></p></div></footer>
 
+<div class="sbar noprint" id="sbar" style="display:none"><span class="sb-t">الكراسة كاملة ٣٢ صفحة — ٩٩ جنيه</span><a class="sb-b" id="sbarbtn" href="index.html?p=named#order">اطلب كراسة باسم طفلك</a></div>
 <script>
 (function(){
   var ORDER=['أ','ب','ج','د'];
@@ -149,10 +150,11 @@
       var last=(k===L.length-1);
       html+='<div class="sheet'+(last?' lastsheet':'')+'"><div class="shead"><span>كُرّاسة <span class="kid">'+name+'</span></span></div>'
         +'<div class="body"><div class="pgimg" style="'+bgFor(L[k])+'"></div></div>'
-        +(last?'<div class="offer"><div class="ot">دي ٥ صفحات من كراسة فيها ٢٨ حرف</div><a class="obtn" id="offerbtn" href="index.html#order">اعمل كراسة لطفلك — ٩٩ جنيه</a><div class="os">٣٢ صفحة باسم طفلك — كل الحروف، مع شهادة إنجاز</div></div>':'')
+        +(last?'<div class="offer"><div class="ot">دي ٥ صفحات من كراسة فيها ٢٨ حرف</div><a class="obtn" id="offerbtn" href="index.html?p=named#order">اعمل كراسة لطفلك — ٩٩ جنيه</a><div class="os">٣٢ صفحة باسم طفلك — كل الحروف، مع شهادة إنجاز</div></div>':'')
         +'<div class="sfoot">نجوم الصغار · عيّنة مجانية باسم '+name+' · اطبعها على A4</div></div>';
     }
     prev.innerHTML=html; prev.style.display='block'; act.style.display='flex';
+    try{ localStorage.setItem('kidsChildName', n); }catch(_){}
     var ob=document.getElementById('offerbtn');
     if(ob){ ob.addEventListener('click',function(){ hit('offer-clicked'); }); }
     var sbar=document.getElementById('sbar');
@@ -195,5 +197,4 @@
   try{ fetch('https://abacus.jasoncameron.dev/hit/kids-stars-eg/name-page',{keepalive:true}).catch(function(){}); }catch(_){}
 })();
 </script>
-<div class="sbar noprint" id="sbar" style="display:none"><span class="sb-t">الكراسة كاملة ٣٢ صفحة — ٩٩ جنيه</span><a class="sb-b" id="sbarbtn" href="index.html#order">اطلب كراسة باسم طفلك</a></div>
 </body></html>
