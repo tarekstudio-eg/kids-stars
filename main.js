@@ -58,6 +58,7 @@ if (form) {
   });
   const pre = new URLSearchParams(location.search).get('p');
   if (pre && PRODUCTS[pre]) { const el = form.querySelector('input[value="' + pre + '"]'); if (el) el.checked = true; }
+  try { const cn = localStorage.getItem('kidsChildName'); if (cn && F.child && !F.child.value) F.child.value = cn; } catch(_) {}
   calc();
 
   let sending = false;
