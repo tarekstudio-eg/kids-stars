@@ -38,6 +38,11 @@
 .offer{background:#FFF8E1;border:2px solid #FFC93C;border-radius:12px;padding:9px 12px;margin-top:8px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
 .offer .ot{font-size:11pt;font-weight:900;color:#0B7F7E;line-height:1.5}
 .offer .os{font-size:10.5pt;font-weight:800;color:#2b2d42;line-height:1.5}
+.sbar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#FFFBF0;border-top:2px solid #FFE9A8;box-shadow:0 -4px 16px rgba(0,0,0,.10);padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:12px}
+.sbar .sb-t{font-weight:800;font-size:13px;color:#2b2d42;white-space:nowrap}
+.sbar .sb-b{background:#0B7F7E;color:#fff;font-weight:900;font-size:14px;padding:11px 18px;border-radius:99px;text-decoration:none;box-shadow:0 3px 0 #075e5d;white-space:nowrap}
+@media(max-width:430px){.sbar .sb-t{display:none}.sbar .sb-b{flex:1;text-align:center;padding:12px 14px}}
+@media print{.sbar{display:none!important}}
 .offer .obtn{background:#0B7F7E;color:#fff;font-weight:900;font-size:14pt;padding:13px 30px;border-radius:99px;text-decoration:none;box-shadow:0 4px 0 #075e5d;display:inline-block;letter-spacing:0}
 .cover .line2{font-size:11.5pt;font-weight:800;color:#4a4e69;line-height:1.7;max-width:125mm}
 .nact{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:6px 0 10px}
@@ -150,6 +155,17 @@
     prev.innerHTML=html; prev.style.display='block'; act.style.display='flex';
     var ob=document.getElementById('offerbtn');
     if(ob){ ob.addEventListener('click',function(){ hit('offer-clicked'); }); }
+    var sbar=document.getElementById('sbar');
+    if(sbar){
+      sbar.style.display='flex'; document.body.style.paddingBottom='78px';
+      var sb=document.getElementById('sbarbtn');
+      if(sb){ sb.addEventListener('click',function(){ hit('offer-clicked'); }); }
+      var hideOn=[document.getElementById('offerbtn'),document.getElementById('nact')];
+      if('IntersectionObserver' in window){
+        var io3=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ sbar.style.display='none'; document.body.style.paddingBottom=''; } });},{threshold:0.12});
+        hideOn.forEach(function(x){ if(x) io3.observe(x); });
+      }
+    }
     var ls=prev.querySelector('.lastsheet');
     if(ls && 'IntersectionObserver' in window){
       var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){hit('sample-finished');io2.disconnect();}});},{threshold:0.45});
@@ -179,4 +195,5 @@
   try{ fetch('https://abacus.jasoncameron.dev/hit/kids-stars-eg/name-page',{keepalive:true}).catch(function(){}); }catch(_){}
 })();
 </script>
+<div class="sbar noprint" id="sbar" style="display:none"><span class="sb-t">الكراسة كاملة ٣٢ صفحة — ٩٩ جنيه</span><a class="sb-b" id="sbarbtn" href="index.html#order">اطلب كراسة باسم طفلك</a></div>
 </body></html>
