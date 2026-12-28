@@ -38,6 +38,8 @@
 .offer{background:#FFF8E1;border:2px solid #FFC93C;border-radius:12px;padding:9px 12px;margin-top:8px;text-align:center;display:flex;flex-direction:column;gap:5px;align-items:center}
 .offer .ot{font-size:11pt;font-weight:900;color:#0B7F7E;line-height:1.5}
 .offer .os{font-size:10.5pt;font-weight:800;color:#2b2d42;line-height:1.5}
+.share{display:block;text-align:center;margin-top:10px;font-weight:800;font-size:15px;color:#0B7F7E;text-decoration:none;line-height:1.6}
+.share b{color:#FF6B6B}
 .sbar{position:fixed;left:0;right:0;bottom:0;z-index:80;background:#FFFBF0;border-top:2px solid #FFE9A8;box-shadow:0 -4px 16px rgba(0,0,0,.10);padding:10px 14px;display:flex;align-items:center;justify-content:center;gap:12px}
 .sbar .sb-t{font-weight:800;font-size:13px;color:#2b2d42;white-space:nowrap}
 .sbar .sb-b{background:#0B7F7E;color:#fff;font-weight:900;font-size:14px;padding:11px 18px;border-radius:99px;text-decoration:none;box-shadow:0 3px 0 #075e5d;white-space:nowrap}
@@ -92,6 +94,7 @@
 <div style="width:100%;text-align:center;margin-bottom:2px"><span style="font-weight:900;font-size:18px;color:#2b2d42;display:block;line-height:1.5">الكراسة الكاملة باسم طفلك</span><span style="font-weight:900;font-size:23px;color:#2b2d42;display:block;line-height:1.3;white-space:nowrap">٩٩ جنيه</span></div>
 <a class="btn" href="#" id="wabtn" target="_blank" rel="noopener">اطلب كراسة باسم طفلك</a>
 <a class="btn teal" href="#" id="printbtn">اطبع أو احفظ العيّنة (PDF)</a>
+<a class="share noprint" id="sharebtn" href="#" target="_blank" rel="noopener">ابعتيها لصاحبة عندها طفل في السن ده ←</a>
 </div>
 
 <div class="about noprint">
@@ -155,6 +158,14 @@
     }
     prev.innerHTML=html; prev.style.display='block'; act.style.display='flex';
     try{ localStorage.setItem('kidsChildName', n); }catch(_){}
+    try{
+      var sh=document.getElementById('sharebtn');
+      if(sh){
+        var url=location.origin+location.pathname+'?n='+encodeURIComponent(n);
+        var msg='شوفي دي — ٥ صفحات مجانية باسم الطفل، تطبعيها على A4 في البيت. أنا كتبت اسم '+n+' وطلعت باسمه: '+url;
+        sh.href='https://wa.me/?text='+encodeURIComponent(msg);
+      }
+    }catch(_){}
     var ob=document.getElementById('offerbtn');
     if(ob){ ob.addEventListener('click',function(){ hit('offer-clicked'); }); }
     var sbar=document.getElementById('sbar');
